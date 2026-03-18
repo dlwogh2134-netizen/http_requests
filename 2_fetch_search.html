@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>feath</title>
+</head>
+
+<body>
+    <h2>우리반 학생</h2>
+
+    <input type="text" name="search" id="search" placeholder="검색어를 입력하세요"
+    onkeyup="">
+    <div class="wrap"></div>
+
+       <script>
+        fetch('./class.json')
+    .then((response) => {
+        if (!response.ok) {
+            throw new Error(`HTTP 오류! 상태: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then((data) => {
+        console.log(data);
+
+        const students = data.class; // JSON이 {"class":[...]} 구조일 때
+
+        if (students.length > 0) {
+            const table = document.createElement('table');
+            const keys = ['id', 'Name', 'gender', 'email']; 
+            // JSON 키에 맞게 수정: name -> Name, addr 대신 email 사용
+
+            students.forEach(function (student) {
+                console.log(student);
+                const row = document.createElement('tr');
+
+                keys.forEach(function (key) {
+                    const cell = document.createElement('td');
+                    cell.textContent = student[key];
+                    row.appendChild(cell);
+                });
+
+                table.appendChild(row);
+            });
+
+            document.querySelector('.wrap').appendChild(table);
+        }
+    })
+    .catch(function (error) {
+        console.error(error);
+    });
+
+function searchtable() {
+    const input = document.getElementById('search').value.toLowerCase();
+    const rows = document.querySelectorAll('table tr');
+
+    rows.forEach(function (row) {
+        row.style.display = row.textContent.toLowerCase().includes(input) ? "" : "none";
+    });
+}
+    </script>
+</body>
+
+</html>
